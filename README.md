@@ -4,9 +4,11 @@ An advanced research assistant and developer platform leveraging Advanced RAG an
 
 ## 📸 Screenshots
 
-<img width="1466" height="734" alt="RAG Dashboard" src="https://github.com/user-attachments/assets/ffd1174f-f748-4897-aa0d-86eabd670868" />
+### 🌑 Dark Mode (Default)
+![RAG Console Dark Mode Dashboard](screenshots/dashboard_dark.png)
 
-<img width="1466" height="734" alt="Multimodal Scanner" src="https://github.com/user-attachments/assets/e7615dd5-ca56-4e45-a30d-ae8b3e73d85d" />
+### ☀️ Light Mode (High Contrast)
+![RAG Console Light Mode Dashboard](screenshots/dashboard_light.png)
 
 > *Your personal research intern, powered by Gemini and Advanced RAG.*
 
