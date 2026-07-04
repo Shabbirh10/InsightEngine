@@ -16,20 +16,31 @@ fi
 
 source venv/bin/activate
 
-# Install dependencies
-echo "Installing dependencies..."
+# Install python dependencies
+echo "Installing python dependencies..."
 pip install -r requirements.txt
+
+# Install node dependencies
+echo "Installing node dependencies..."
+cd frontend
+npm install
+cd ..
 
 # Start Backend
 echo "Starting Backend..."
 uvicorn backend.main:app --reload --port 8000 &
 BACKEND_PID=$!
 
+# Ensure cleanup on exit
+cleanup() {
+    echo "Shutting down backend process (PID: $BACKEND_PID)..."
+    kill $BACKEND_PID 2>/dev/null
+}
+trap cleanup EXIT
+
 sleep 5
 
-# Start Frontend
-echo "Starting Frontend..."
-streamlit run frontend/app.py --server.port 8501
-
-# Cleanup on exit
-trap "kill $BACKEND_PID" EXIT
+# Start Frontend (Vite)
+echo "Starting React/Vite Frontend on port 8501..."
+cd frontend
+npm run dev

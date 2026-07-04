@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Sans", "Inter", "system-ui", "sans-serif";
+  --font-mono: "JetBrains Mono", "Fira Code", "monospace";
+}
+
+/* Enable class-based dark mode variant for Tailwind v4 */
+@variant dark (.dark &);
+
+body {
+  @apply dark:bg-zinc-950 dark:text-zinc-50 bg-zinc-50 text-zinc-900 font-sans;
+}
+
+/* Custom Scrollbars for technical, high-density dashboard look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply dark:bg-zinc-800 bg-zinc-300 rounded-md;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply dark:bg-zinc-700 bg-zinc-400;
+}
+
+/* Terminal streaming caret blinking animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor::after {
+  content: '█';
+  @apply text-emerald-500 ml-1 inline-block;
+  animation: blink 1s step-end infinite;
+}
+
+/* Bounding box pulse for PDF visuals */
+@keyframes border-pulse {
+  0%, 100% { border-color: rgba(16, 185, 129, 0.4); }
+  50% { border-color: rgba(16, 185, 129, 1); }
+}
+
+.bbox-pulse {
+  animation: border-pulse 2s infinite ease-in-out;
+}
+
+/* Disable scroll bounce on modern browsers for app feel */
+html, body {
+  overscroll-behavior: none;
+}

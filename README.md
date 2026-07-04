@@ -1,44 +1,52 @@
-# InsightEngine: Knowledge Retreival Assistant
+# 🎯 InsightEngine: A Knowledge Retrieval Platform
 
-A "Research Assistant" platform leveraging Advanced RAG and Multimodal AI.
+An advanced research assistant and developer platform leveraging Advanced RAG and Multimodal AI to index, search, and critique technical documents.
 
-Screenshots
-<img width="1466" height="734" alt="Screenshot 2026-02-12 at 12 44 27 PM" src="https://github.com/user-attachments/assets/ffd1174f-f748-4897-aa0d-86eabd670868" />
+## 📸 Screenshots
 
-<img width="1466" height="734" alt="Screenshot 2026-02-12 at 12 48 59 PM" src="https://github.com/user-attachments/assets/e7615dd5-ca56-4e45-a30d-ae8b3e73d85d" />
+<img width="1466" height="734" alt="RAG Dashboard" src="https://github.com/user-attachments/assets/ffd1174f-f748-4897-aa0d-86eabd670868" />
 
-=======
-# 🎯 InsightEngine: A Knowledge Retrieval Assistant
+<img width="1466" height="734" alt="Multimodal Scanner" src="https://github.com/user-attachments/assets/e7615dd5-ca56-4e45-a30d-ae8b3e73d85d" />
 
 > *Your personal research intern, powered by Gemini and Advanced RAG.*
 
-InsightEngine is more than just a document viewer. It’s a platform designed for researchers, students, and curious minds who want to **talk to their documents** instead of just reading them. Whether you're scanning a 200-page academic paper or just curious about a specific detail in a user manual, InsightEngine helps you find the needle in the haystack instantly.
+InsightEngine is more than just a document viewer. It’s a platform designed for researchers, developers, and engineers who want to **talk to their documents** instead of just reading them. Whether you're scanning a 200-page academic paper or inspecting a specific detail in a user manual, InsightEngine finds the needle in the haystack instantly.
 
-## ✨ Why I Built This
-Most document storage systems are passive. You upload a PDF, and it just sits there. I wanted to build something **active**—a system that understands context, handles images as well as text, and provides cited answers so you can verify the truth.
+---
 
 ## 🚀 Key Features
 
 ### 1. 🔍 Advanced RAG (Retrieval-Augmented Generation)
-We don't just send your entire document to an LLM (which is expensive and slow). We use a hybrid search strategy:
-*   **Semantic Search:** Finds meaning even if the keywords don't match.
-*   **Keyword Matching:** Ensures specific terms aren't missed.
-*   *Result:* Precise, context-aware answers in seconds.
+InsightEngine utilizes a hybrid search strategy to query document partitions:
+*   **Semantic Search:** Finds meaning and intent even if keywords don't match exactly.
+*   **Keyword Matching:** Ensures specific system terms and codes aren't missed.
+*   **Context-Aware answers:** Multi-page layout viewer with highlighted citation nodes.
 
-### 2. 👁️ Multimodal Intelligence
-Powered by **Gemini 1.5 Pro**, InsightEngine isn't blind. 
-*   It can "see" charts and images within your documents.
-*   Visual search allows you to ask questions about diagrams and covers.
+### 2. 👁️ Multimodal Visual Extractor
+Powered by multimodal intelligence, InsightEngine can "see" assets within your documents:
+*   Extracts charts, formulas, diagrams, and figures on active pages.
+*   Interactive bounding box scanner with live coordinate overlays.
+*   Raw JSON schema explorer for developers to export visual metadata streams.
 
 ### 3. ✍️ Writing Coach Mode
-Need to summarize a complex topic for a blog? Or critique your own writing style? The built-in Writing Coach agent analyzes your retrieved knowledge and helps you articulate it better.
+Analyze retrieved research drafts and critique them based on professional guidelines:
+*   Grammar scans, style evaluations, and revised copys generated side-by-side.
+*   Selectable taxonomy configurations (technical, academic, business, general).
+
+### 4. ☀️ Persistent Light Mode Toggle
+*   A premium, high-density dashboard UI with a Sun/Moon toggle.
+*   Saves preferences to localStorage and automatically switches theme classes.
+
+---
 
 ## 🛠️ Technical Breakdown
 
-*   **Brain:** Gemini 1.5 Pro (Massive 1M+ token context window).
+*   **Brain:** Gemini 1.5 Pro & Gemini 1.5 Flash (Massive 1M+ token context window).
 *   **API Layer:** FastAPI (High-performance, asynchronous Python).
 *   **Vector Engine:** ChromaDB (Local, privacy-first embedding storage).
-*   **Frontend:** Streamlit (Clean, interactive dashboard).
+*   **Frontend:** React 19 + Vite + TypeScript + Tailwind CSS v4.
+
+---
 
 ## ⚡ Getting Started
 
@@ -56,17 +64,19 @@ Need to summarize a complex topic for a blog? Or critique your own writing style
     ```
 
 3.  **Run the Platform**
-    I've made it easy with a startup script:
+    Start both services using the automation script:
     ```bash
     chmod +x run.sh
     ./run.sh
     ```
-    This will spin up both the FastAPI backend (Port 8000) and the Streamlit UI (Port 8501).
+    This spins up the FastAPI backend (Port 8000) and the new Vite React UI (Port 8501).
+
+---
 
 ## 🔮 Roadmap
 - [ ] Integration with Pinecone for cloud-scale vector storage.
 - [ ] Support for voice-to-query (Ask questions with your voice).
-- [ ] GitHub Actions for automated RAG evaluation (using Ragas).
+- [ ] GitHub Actions for automated RAG evaluation.
 
 ---
 *Built by Shabbir Hardwarewala.*

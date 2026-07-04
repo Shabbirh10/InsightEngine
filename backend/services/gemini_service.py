@@ -49,3 +49,33 @@ class GeminiService:
                 print(f"Rate limit hit. Retrying... Error: {e}")
                 raise e # Re-raise to trigger retry
             return []
+
+    @retry(stop=stop_after_attempt(5), wait=wait_exponential(multiplier=1, min=2, max=20), retry=retry_if_exception_type(Exception))
+    def get_embeddings_batch(self, texts: list[str]):
+        """Get embeddings for a list of strings in batches to avoid API limits."""
+        if not self.model or not texts:
+            return []
+            
+        all_embeddings = []
+        batch_size = 50 # Gemini limit is ~100, but 50 is safer
+        
+        try:
+            for i in range(0, len(texts), batch_size):
+                batch = texts[i : i + batch_size]
+                print(f"DEBUG: Generating embeddings for batch {i//batch_size + 1} ({len(batch)} chunks)...")
+                
+                result = genai.embed_content(
+                    model="models/gemini-embedding-001",
+                    content=batch,
+                    task_type="retrieval_document"
+                )
+                all_embeddings.extend(result['embeddings'])
+                
+            return all_embeddings
+        except Exception as e:
+            print(f"CRITICAL ERROR in batch embeddings: {e}")
+            if "429" in str(e):
+                raise e
+            # Fallback: try individual embeddings if batch fails (though much slower)
+            print("INFO: Falling back to individual embeddings...")
+            return [self.get_embedding(t) for t in texts]
