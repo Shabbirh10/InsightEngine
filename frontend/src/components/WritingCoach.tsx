@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { FileEdit, ClipboardCheck, Sparkles, BookOpen, AlertCircle, Copy } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { api } from '../utils/api';
 
 interface WritingCoachProps {}
@@ -14,56 +16,6 @@ export const WritingCoach: React.FC<WritingCoachProps> = () => {
   const [revisedText, setRevisedText] = useState<string | null>(null);
   const [quickCheckOutput, setQuickCheckOutput] = useState<string | null>(null);
   const [copySuccess, setCopySuccess] = useState(false);
-
-  // Parse custom technical markdown snippets (headers, bold, lists, quotes) for clean visual layout
-  const renderMarkdown = (text: string) => {
-    return text.split('\n').map((line, index) => {
-      const trimmed = line.trim();
-      if (trimmed.startsWith('###')) {
-        return (
-          <h4 key={index} className="dark:text-zinc-200 text-zinc-800 font-bold font-sans text-xs mt-4 mb-1 uppercase tracking-wider select-text">
-            {trimmed.replace('###', '')}
-          </h4>
-        );
-      }
-      if (trimmed.startsWith('##')) {
-        return (
-          <h3 key={index} className="dark:text-zinc-100 text-zinc-900 font-bold font-sans text-sm mt-5 mb-2 border-b dark:border-zinc-800 border-zinc-200 pb-1 select-text">
-            {trimmed.replace('##', '')}
-          </h3>
-        );
-      }
-      if (trimmed.startsWith('#')) {
-        return (
-          <h2 key={index} className="dark:text-zinc-50 text-zinc-950 font-bold font-sans text-base mt-6 mb-3 pb-1 select-text">
-            {trimmed.replace('#', '')}
-          </h2>
-        );
-      }
-      if (trimmed.startsWith('*') || trimmed.startsWith('-')) {
-        return (
-          <li key={index} className="ml-4 list-disc dark:text-zinc-350 text-zinc-700 font-sans leading-relaxed text-sm my-1 select-text font-normal">
-            {trimmed.substring(1).trim()}
-          </li>
-        );
-      }
-      if (trimmed.startsWith('>')) {
-        return (
-          <blockquote key={index} className="border-l-2 border-emerald-500 dark:bg-zinc-900/40 bg-zinc-100/50 px-3.5 py-2 rounded my-2.5 dark:text-zinc-400 text-zinc-600 font-sans italic text-sm leading-relaxed select-text font-normal">
-            {trimmed.substring(1).trim()}
-          </blockquote>
-        );
-      }
-      if (trimmed === '') {
-        return <div key={index} className="h-2" />;
-      }
-      return (
-        <p key={index} className="dark:text-zinc-300 text-zinc-750 font-sans leading-relaxed text-sm my-1.5 select-text font-normal">
-          {line}
-        </p>
-      );
-    });
-  };
 
   const handleQuickCheck = async () => {
     if (!inputText.trim()) {
@@ -229,7 +181,9 @@ export const WritingCoach: React.FC<WritingCoachProps> = () => {
                 <span>STATUS: COMPLETE</span>
               </div>
               <div className="dark:bg-zinc-900/25 bg-zinc-50 border dark:border-zinc-900 border-zinc-200 p-4 rounded text-left overflow-y-auto flex-1 custom-scroll shadow-inner">
-                {renderMarkdown(quickCheckOutput)}
+                <div className="prose prose-sm dark:prose-invert prose-zinc max-w-none">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{quickCheckOutput}</ReactMarkdown>
+                </div>
               </div>
             </div>
           ) : (
@@ -242,7 +196,11 @@ export const WritingCoach: React.FC<WritingCoachProps> = () => {
                   <span>CONFIDENCE: 98.2%</span>
                 </div>
                 <div className="flex-1 dark:bg-zinc-900/20 bg-zinc-50 border dark:border-zinc-900 border-zinc-200 p-3.5 rounded text-left overflow-y-auto custom-scroll select-text shadow-inner">
-                  {reviewOutput && renderMarkdown(reviewOutput)}
+                  {reviewOutput && (
+                    <div className="prose prose-sm dark:prose-invert prose-zinc max-w-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{reviewOutput}</ReactMarkdown>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -267,11 +225,13 @@ export const WritingCoach: React.FC<WritingCoachProps> = () => {
                     )}
                   </button>
                 </div>
-                <textarea
-                  readOnly
-                  value={revisedText || ''}
-                  className="flex-1 dark:bg-zinc-900/35 bg-zinc-50/50 border dark:border-zinc-900 border-zinc-200 rounded p-3 text-zinc-800 dark:text-zinc-300 font-sans text-sm leading-relaxed resize-none focus:outline-none select-text custom-scroll shadow-inner font-medium"
-                />
+                <div className="flex-1 dark:bg-zinc-900/35 bg-zinc-50/50 border dark:border-zinc-900 border-zinc-200 rounded p-3 overflow-y-auto custom-scroll shadow-inner">
+                  {revisedText && (
+                    <div className="prose prose-sm dark:prose-invert prose-zinc max-w-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{revisedText}</ReactMarkdown>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}

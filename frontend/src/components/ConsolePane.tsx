@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Search, Terminal, GitBranch, ArrowRight, CornerDownLeft, Sparkles, Network, Layers, ShieldAlert, Cpu } from 'lucide-react';
 import type { QuerySource, QueryResponse } from '../utils/api';
 
@@ -199,7 +201,9 @@ export const ConsolePane: React.FC<ConsolePaneProps> = ({
                   <Cpu className="w-3 h-3 text-emerald-500" />
                   <span>RAG_DAEMON_RESPONSE // METRIC_OK</span>
                 </div>
-                {log.text}
+                <div className="prose prose-sm dark:prose-invert prose-zinc max-w-none">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{log.text}</ReactMarkdown>
+                </div>
               </div>
 
               {/* RAG response performance specs */}
@@ -257,7 +261,9 @@ export const ConsolePane: React.FC<ConsolePaneProps> = ({
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                 <span>RAG_SSE_STREAMING_ACTIVE...</span>
               </div>
-              {activeStreamText}
+              <div className="prose prose-sm dark:prose-invert prose-zinc max-w-none">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{activeStreamText}</ReactMarkdown>
+              </div>
             </div>
 
             {activeStreamMeta && (
