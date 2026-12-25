@@ -1,84 +1,31 @@
-# 🎯 InsightEngine: A Knowledge Retrieval Platform
+# InsightEngine
 
-An advanced research assistant and developer platform leveraging Advanced RAG and Multimodal AI to index, search, and critique technical documents.
+A research assistant for technical documents. Upload PDFs, ask questions in plain English and get answers with citations pointing back to the page they came from. Search is hybrid (semantic plus keyword) over a local ChromaDB store, and Gemini handles generation.
 
-## 📸 Screenshots
+![InsightEngine in dark mode](screenshots/dashboard_dark.png)
+![InsightEngine in light mode](screenshots/dashboard_light.png)
 
-### 🌑 Dark Mode (Default)
-![RAG Console Dark Mode Dashboard](screenshots/dashboard_dark.png)
+## Features
 
-### ☀️ Light Mode (High Contrast)
-![RAG Console Light Mode Dashboard](screenshots/dashboard_light.png)
+- Hybrid retrieval that combines semantic search with keyword matching.
+- Page viewer that highlights the cited passage so you can check the source.
+- Visual extractor for pulling charts, diagrams and tables out of document pages.
+- Writing coach that reviews drafts against a chosen style (technical, academic, business or general).
+- Dark and light themes, saved in localStorage.
 
-> *Your personal research intern, powered by Gemini and Advanced RAG.*
+## Stack
 
-InsightEngine is more than just a document viewer. It’s a platform designed for researchers, developers, and engineers who want to **talk to their documents** instead of just reading them. Whether you're scanning a 200-page academic paper or inspecting a specific detail in a user manual, InsightEngine finds the needle in the haystack instantly.
+FastAPI and ChromaDB on the backend, with Google Gemini for chat and embeddings. The frontend is React 19, Vite, TypeScript and Tailwind CSS v4.
 
----
+## Run locally
 
-## 🚀 Key Features
+You'll need Python 3 and Node.js installed.
 
-### 1. 🔍 Advanced RAG (Retrieval-Augmented Generation)
-InsightEngine utilizes a hybrid search strategy to query document partitions:
-*   **Semantic Search:** Finds meaning and intent even if keywords don't match exactly.
-*   **Keyword Matching:** Ensures specific system terms and codes aren't missed.
-*   **Context-Aware answers:** Multi-page layout viewer with highlighted citation nodes.
+```bash
+cp .env.example .env     # add your GOOGLE_API_KEY
+./run.sh
+```
 
-### 2. 👁️ Multimodal Visual Extractor
-Powered by multimodal intelligence, InsightEngine can "see" assets within your documents:
-*   Extracts charts, formulas, diagrams, and figures on active pages.
-*   Interactive bounding box scanner with live coordinate overlays.
-*   Raw JSON schema explorer for developers to export visual metadata streams.
+`run.sh` creates a virtualenv if needed, installs the Python and frontend dependencies, and starts both servers. The API runs on http://localhost:8000 and the UI on http://localhost:8501.
 
-### 3. ✍️ Writing Coach Mode
-Analyze retrieved research drafts and critique them based on professional guidelines:
-*   Grammar scans, style evaluations, and revised copys generated side-by-side.
-*   Selectable taxonomy configurations (technical, academic, business, general).
-
-### 4. ☀️ Persistent Light Mode Toggle
-*   A premium, high-density dashboard UI with a Sun/Moon toggle.
-*   Saves preferences to localStorage and automatically switches theme classes.
-
----
-
-## 🛠️ Technical Breakdown
-
-*   **Brain:** Gemini 1.5 Pro & Gemini 1.5 Flash (Massive 1M+ token context window).
-*   **API Layer:** FastAPI (High-performance, asynchronous Python).
-*   **Vector Engine:** ChromaDB (Local, privacy-first embedding storage).
-*   **Frontend:** React 19 + Vite + TypeScript + Tailwind CSS v4.
-
----
-
-## ⚡ Getting Started
-
-1.  **Clone the Repo**
-    ```bash
-    git clone https://github.com/Shabbirh10/InsightEngine.git
-    cd InsightEngine
-    ```
-
-2.  **Environment Setup**
-    Create a `.env` file and add your Google API Key:
-    ```env
-    GOOGLE_API_KEY=your_api_key_here
-    CHROMA_PERSIST_DIRECTORY=./chroma_db
-    ```
-
-3.  **Run the Platform**
-    Start both services using the automation script:
-    ```bash
-    chmod +x run.sh
-    ./run.sh
-    ```
-    This spins up the FastAPI backend (Port 8000) and the new Vite React UI (Port 8501).
-
----
-
-## 🔮 Roadmap
-- [ ] Integration with Pinecone for cloud-scale vector storage.
-- [ ] Support for voice-to-query (Ask questions with your voice).
-- [ ] GitHub Actions for automated RAG evaluation.
-
----
-*Built by Shabbir Hardwarewala.*
+Chroma data is stored in `./chroma_db` by default. Set `CHROMA_PERSIST_DIRECTORY` in `.env` if you want it somewhere else.
